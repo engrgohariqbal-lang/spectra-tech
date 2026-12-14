@@ -5,63 +5,34 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "Why Use Tungsten Accelerator in Carbon & Sulfur Analyzer?",
+    question: "Which services does SpectraTech provide after the sale?",
     answer:
-      "Why Use Tungsten Accelerator in Carbon & Sulfur Analyzer Tungsten accelerator as a normal additives in Carbon&Sulfur Analyzer, its features are: 1. Tungsten is the most difficult metal to melt, its melting point is 3380℃. The temperature of electronic arc can melt",
+      "We provide installation and commissioning, operator training, calibration, spare parts supply, and Annual Maintenance Contracts (AMC) for optical emission spectrometers, XRF analyzers and carbon/sulfur and oxygen/nitrogen/hydrogen analyzers.",
   },
   {
-    question:
-      "X-ray Fluorescence Spectrometer Has Higher Energy Level, Is there Radiation",
+    question: "How do I request a quotation?",
     answer:
-      "Many people ask whether the radiation of the X-ray fluorescence spectrometer affects the human body? See below for how X-rays cause radiation. Electromagnetic radiation Electromagnetic radiation is divided into ionizing radiation and non-ionizing radiation.",
+      "Send us your application (materials to be analyzed and elements required) through the Contact page, by email at info.spectratechsolution@gmail.com, or on WhatsApp at +92-323-4385933. We will recommend a suitable instrument and send a quotation.",
   },
   {
-    question: "Types of Aluminum Alloys",
+    question: "What affects the accuracy of an optical emission spectrometer?",
     answer:
-      "Types of Aluminum Alloys 1. How many types of Aluminum alloys? 1 series:1000 series aluminum alloys represent the 1050, 1060, and 1100 series. Series 1000 is one of the series with the highest aluminum content of all series. Its purity can reach more than 99.00%.",
+      "Three things matter most: clean argon of the correct purity and stable pressure and flow, a stable room temperature, and good sample preparation. A poorly prepared sample surface gives unstable results even on an excellent instrument.",
   },
   {
-    question: "Classification of Non-ferrous Metals",
+    question: "Why is argon quality important for OES?",
     answer:
-      "Non-ferrous metals are the general term for all metals except iron, chromium and manganese. We usually refer to copper, aluminum, lead, zinc, rickel, tin, antimony, mercury, magnesium, and titanium as ten common nonferrous metals. Classification of Non-ferrous Metals The international market usually divides non-ferrous metals into base metals, precious metals and small metals. Base metals include copper, aluminum, lead, zinc, nickel,tin, And the precious metals are the platinum group metals and gold and silver that we commonly use jewelry, and the small metals are other metals except basic metals and precious metals. In practical applications, we usually divide non-ferrous metals into 5 categories.",
+      "Oxygen and moisture absorb light in the far-ultraviolet region, which makes results unstable for elements such as carbon, phosphorus and sulfur. Correct argon purity and flow also keep the spark chamber clean and the discharge consistent.",
   },
   {
-    question: "The Acknowledgement of Carbon & Sulfur Analyzer",
+    question: "Is an XRF analyzer safe to use?",
     answer:
-      "The Acknowledgement of Carbon & Sulfur Analyzer About Carbon & Sulfur Analyzer, in simple terms, it is to determine the content of carbon and sulfur in the sample. Take our CS-8820S Carbon & Sulfur Analyzer as an example, it is a type of All-in-one.",
+      "XRF analyzers use X-rays, which are ionizing radiation, so they must be used according to the manufacturer's safety instructions and local regulatory requirements. Used correctly, the exposure to the operator is kept within permitted limits.",
   },
   {
-    question: "Solve the 80% Error of the Optical Emission Spectrometer",
-    answer: (
-      <>
-        Solve the 80% error of the optical emission spectrometer, please pay
-        attention to 3 points.{"\n\n"}
-        <strong>Point 1:</strong> argon, prepare the correct argon for the
-        spectrum analyzer Oxygen and water vapor will absorb the spectrum in the
-        far ultraviolet region, its analysis results will be unstable. Argon gas
-        has an effect on the air in the spak chamber. It contributes to creating
-        a vacuum environment and reduces the absorption of special element lines
-        by the air. In addition, the pressure and flow of argon also determine
-        the firing ability. Just like “friend dishes”, it is necessary to
-        control the size of the heat, the heat is too large, the post loss is
-        large, the heat is too small, the time becomes longer, and some special
-        problems occur. At this time, the impact capability of argon on the
-        discharge surface determined these factors, when the spark ability is
-        low, the oxide condenses on the surface of the sample, which affects the
-        continued excitation of the sample.{"\n\n"}
-        <strong>Point 2:</strong> Temperature, don&apos;t let your Optical
-        Emission Spectrometer heat stroke. Optical Emission Spectrometers are
-        delicate precision instruments. The indoor temperature actually affects
-        many instruments because the machine itself generate heat. It is not
-        just the OES Analyzer that gets hot, it is also hot behind the TV.
-        {"\n\n"}
-        <strong>Point 3:</strong> Sample preparation, this is the reason for the
-        error of the Optical Emission Spectrometer. No matter how good the
-        instrument is, the final result will be poor if the sample is prepared
-        improperly. The main reason is that there are surface defects or uneven
-        internal structure on the surface of the sample after sampling.
-      </>
-    ),
+    question: "What is the difference between OES and XRF?",
+    answer:
+      "OES (spark spectrometry) is the standard for accurate analysis of metals including light elements such as carbon in steel. XRF is fast and non-destructive, and suits alloy identification and a wide range of materials, but it is less suited to light elements.",
   },
 ];
 

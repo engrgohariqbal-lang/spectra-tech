@@ -13,6 +13,24 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.spectratechsolution.com"),
+  keywords: [
+    "OES spectrometer Pakistan",
+    "optical emission spectrometer Lahore",
+    "XRF analyzer Pakistan",
+    "carbon sulfur analyzer",
+    "metal analyzer Pakistan",
+    "Jinyibo Pakistan distributor",
+    "AMC spectrometer service",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    title: siteConfig.name,
+    description: siteConfig.description,
+    url: "https://www.spectratechsolution.com",
+    images: ["/images/spectratech-logo.webp"],
+  },
   title: {
     default: siteConfig.name,
     template: `%s | ${siteConfig.name}`,
