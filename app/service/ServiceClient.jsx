@@ -293,7 +293,7 @@ export default function ServiceClient() {
                               {[
                                 {
                                   name: "W5 Optical Emission Spectrometer",
-                                  img: "/images/products/oes/m5-oes-main.webp",
+                                  img: "/images/products/oes/w5-oes-main.webp",
                                 },
                                 {
                                   name: "Handheld LIBS Analyzer",
