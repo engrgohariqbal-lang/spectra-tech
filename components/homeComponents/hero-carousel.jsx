@@ -16,10 +16,10 @@ const slides = [
     image:
       "/images/partner/jinyibo-spectrum-workshop.webp",
     alt: "Industrial facility - SpectraTech Solutions Pakistan",
-    title: "Materials Analysis & Technical\nCleanliness Inspection",
+    title: "Metal Analysis Made\nSimple For Pakistan",
     subtitle:
-      "We manufacture analytical instruments and services that make the invisible accessible, so you can make the impossible come true.",
-    cta: { label: "THIS IS OUR STORY", href: "/about" },
+      "OES, XRF and carbon/sulfur analyzers with installation, training, spare parts and service from our Lahore team.",
+    cta: { label: "GET A QUOTE", href: "/contact" },
   },
   {
     id: 2,
