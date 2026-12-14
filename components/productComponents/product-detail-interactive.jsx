@@ -721,10 +721,10 @@ export function ProductDetailInteractive({
                     </div>
                     <div>
                       <h4 className="font-bold text-white text-lg">
-                        Quick Reply
+                        24h Response
                       </h4>
                       <p className="text-sm text-slate-200 mt-0.5">
-                        We respond to every request personally
+                        Get your quote within one business day
                       </p>
                     </div>
                   </div>
