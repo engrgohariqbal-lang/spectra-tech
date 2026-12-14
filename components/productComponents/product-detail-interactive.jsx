@@ -304,9 +304,19 @@ export function ProductDetailInteractive({
                     onClick={() => handleEnquireNow(null)}
                     className="flex-1 sm:flex-none bg-primary hover:bg-secondary text-white font-semibold px-6 py-5 rounded-lg shadow-sm"
                   >
-                    Inquire Now
+                    Get a Quote
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
+                  <a
+                    href={`https://wa.me/923234385933?text=${encodeURIComponent(
+                      `Hello, I would like a quote for ${product.name}${activeModel ? ` - Model ${activeModel.name}` : ""}.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-none inline-flex items-center justify-center border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold px-6 py-3 rounded-lg text-sm transition-colors"
+                  >
+                    Quote on WhatsApp
+                  </a>
                   {product.models.length > 0 && (
                     <Button
                       variant="outline"
@@ -536,7 +546,7 @@ export function ProductDetailInteractive({
                           className="w-full flex items-center justify-center text-slate-700 border border-slate-200 hover:bg-slate-50 text-xs font-semibold h-9 rounded-md transition-colors"
                         >
                           <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5" />
-                          Specs Details
+                          View Specs
                         </div>
                         <div
                           onClick={(e) => {
@@ -545,7 +555,7 @@ export function ProductDetailInteractive({
                           }}
                           className="w-full flex items-center justify-center bg-primary hover:bg-secondary text-white text-xs font-semibold h-9 rounded-md transition-colors"
                         >
-                          Enquire Now
+                          Get a Quote
                         </div>
                       </div>
                     </div>
@@ -691,17 +701,17 @@ export function ProductDetailInteractive({
 
               <div className="relative z-10">
                 <Badge className="bg-white/20 text-white border-none hover:bg-white/30 mb-6 font-bold px-4 py-1.5 md:text-sm text-xs tracking-wider uppercase backdrop-blur-md shadow-sm">
-                  RFQ - Request for Quote
+                  Get a Quote
                 </Badge>
 
                 <h3 className="text-2xl md:text-3xl font-extrabold mb-4 leading-tight tracking-tight">
-                  Request a Formal Quote & Configuration
+                  Get a Quote for Your Requirement
                 </h3>
 
                 <p className="text-slate-100 text-sm md:text-base mb-10 leading-relaxed font-medium">
-                  Our application engineers are standing by to design a
-                  calibration package suitable for your materials. Fill out the
-                  form and receive pricing details within 24 hours.
+                  Tell us which material you test and how many samples a
+                  day. We will suggest the right model and send you a price
+                  quotation.
                 </p>
 
                 <div className="space-y-6">
@@ -711,10 +721,10 @@ export function ProductDetailInteractive({
                     </div>
                     <div>
                       <h4 className="font-bold text-white text-lg">
-                        24h Response
+                        Quick Reply
                       </h4>
                       <p className="text-sm text-slate-200 mt-0.5">
-                        Get your quote within one business day
+                        We respond to every request personally
                       </p>
                     </div>
                   </div>
@@ -724,10 +734,10 @@ export function ProductDetailInteractive({
                     </div>
                     <div>
                       <h4 className="font-bold text-white text-lg">
-                        Expert Engineers
+                        Right Model, Right Price
                       </h4>
                       <p className="text-sm text-slate-200 mt-0.5">
-                        Custom packages designed by pros
+                        Honest advice on what you actually need
                       </p>
                     </div>
                   </div>
@@ -746,7 +756,7 @@ export function ProductDetailInteractive({
                     Your Details
                   </h3>
                   <p className="text-slate-500 text-sm mt-1">
-                    Please fill in the form below to receive your custom quote.
+                    Just 3 steps: enter your name and phone, mention your material, and send. We will contact you with the quote.
                   </p>
                 </div>
                 <ContactForm defaultMessage={inquiryMessage} />
