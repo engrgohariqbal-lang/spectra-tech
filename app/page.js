@@ -4,7 +4,6 @@ import { StatsStrip } from "@/components/aboutComponents/stats-strip";
 import { ExploreProducts } from "@/components/homeComponents/explore-products";
 import { OurSolutions } from "@/components/homeComponents/our-solutions";
 import { CustomersSay } from "@/components/homeComponents/customers-say";
-import { CustomerShowcase } from "@/components/homeComponents/customer-showcase";
 import SpectraFAQs from "../components/homeComponents/spectraFAQs";
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
       <ExploreProducts />
       <OurSolutions />
       <CustomersSay />
-      <CustomerShowcase />
       <SpectraFAQs />
     </>
   );

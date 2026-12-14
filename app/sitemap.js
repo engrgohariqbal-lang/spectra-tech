@@ -1,7 +1,7 @@
 import { getProducts } from "@/lib/data-access";
 
 export default async function sitemap() {
-  const baseUrl = "https://www.spectratech.com.pk"; // Replace with actual domain once known
+  const baseUrl = "https://www.spectratechsolution.com";
 
   const staticRoutes = [
     "",

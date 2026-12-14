@@ -140,9 +140,9 @@ export default function AboutClient() {
                 className="text-lg text-slate-600 leading-relaxed"
               >
                 SpectraTech Solutions Pvt Ltd was founded in 2026 by an
-                electrical engineer with 4+ years of hands-on OES and analytical
-                instrumentation experience, including direct service work on
-                Spectro OES (Germany) systems.
+                electrical engineer with 7+ years of hands-on OES and analytical
+                instrumentation experience in installation, calibration,
+                service and technical support.
               </motion.p>
               <motion.p
                 variants={fadeIn}

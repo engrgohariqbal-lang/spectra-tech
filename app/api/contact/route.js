@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -38,13 +46,20 @@ export async function POST(request) {
       SMTP_PASS=your_app_password
     */
     
-    // Using dummy transport for now so the form works in development
-    // In production, you would use standard SMTP credentials
+    // In production the form must never pretend to send: without SMTP
+    // credentials the visitor's message would be silently lost.
     const isProduction = process.env.NODE_ENV === "production";
+    if (isProduction && (!process.env.SMTP_USER || !process.env.SMTP_PASS)) {
+      console.error("Contact form: SMTP_USER / SMTP_PASS are not configured.");
+      return NextResponse.json(
+        { error: "Email service is not configured" },
+        { status: 503 }
+      );
+    }
     
     // We use a dummy test account for dev if no env vars are set
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.ethereal.email", // Placeholder
+      host: process.env.SMTP_HOST || "smtp.gmail.com",
       port: parseInt(process.env.SMTP_PORT || "587"),
       secure: process.env.SMTP_SECURE === "true", 
       auth: {
@@ -56,6 +71,7 @@ export async function POST(request) {
     const mailOptions = {
       from: process.env.SMTP_USER || '"SpectraTech Website" <no-reply@spectratech.com>',
       to: "info.spectratechsolution@gmail.com",
+      replyTo: email,
       subject: `New Contact Form Submission from ${name}`,
       text: `
 Name: ${name}
@@ -68,13 +84,13 @@ ${message}
       `,
       html: `
 <h3>New Contact Form Submission</h3>
-<p><strong>Name:</strong> ${name}</p>
-<p><strong>Company:</strong> ${company || 'N/A'}</p>
-<p><strong>Email:</strong> ${email}</p>
-<p><strong>Phone/WhatsApp:</strong> ${phone}</p>
+<p><strong>Name:</strong> ${escapeHtml(name)}</p>
+<p><strong>Company:</strong> ${escapeHtml(company || 'N/A')}</p>
+<p><strong>Email:</strong> ${escapeHtml(email)}</p>
+<p><strong>Phone/WhatsApp:</strong> ${escapeHtml(phone)}</p>
 <br/>
 <p><strong>Message:</strong></p>
-<p>${message.replace(/\n/g, '<br/>')}</p>
+<p>${escapeHtml(message).replace(/\n/g, '<br/>')}</p>
       `,
     };
 

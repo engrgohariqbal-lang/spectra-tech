@@ -6,8 +6,8 @@ export function JsonLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": siteConfig.name,
-    "url": "https://www.spectratech.com.pk", // Actual domain here
-    "logo": "https://www.spectratech.com.pk/logo.png",
+    "url": "https://www.spectratechsolution.com",
+    "logo": "https://www.spectratechsolution.com/images/spectratech-logo.webp",
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": siteConfig.contact.phone,
