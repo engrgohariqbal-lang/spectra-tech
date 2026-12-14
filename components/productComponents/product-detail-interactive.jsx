@@ -626,23 +626,23 @@ export function ProductDetailInteractive({
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
                 <div className="space-y-4">
                   <h4 className="text-sm uppercase tracking-wider text-slate-400 font-semibold">
-                    Downloads
+                    Documents
                   </h4>
                   <div className="flex flex-col gap-3">
                     <a
-                      href={product.additionalInfo.brochureUrl}
+                      href="#inquiry"
                       className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group"
                     >
                       <span className="text-sm font-medium">
-                        Product Brochure
+                        Request Product Brochure
                       </span>
                       <Download className="w-4 h-4 text-slate-300 group-hover:text-white" />
                     </a>
                     <a
-                      href={product.additionalInfo.manualUrl}
+                      href="#inquiry"
                       className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group"
                     >
-                      <span className="text-sm font-medium">User Manual</span>
+                      <span className="text-sm font-medium">Request User Manual</span>
                       <Download className="w-4 h-4 text-slate-300 group-hover:text-white" />
                     </a>
                   </div>
