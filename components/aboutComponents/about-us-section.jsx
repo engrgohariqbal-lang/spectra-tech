@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Award, Users, Target } from "lucide-react";
 import { features } from "@/lib/data/content";
 
@@ -15,32 +16,35 @@ export function AboutUsSection() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left: Video thumbnail */}
-          <div className="relative rounded-lg overflow-hidden bg-slate-900 shadow-xl aspect-video flex items-center justify-center group cursor-pointer">
-            {/* Thumbnail placeholder styled like jinyibo video embed */}
-            <div className="absolute inset-0 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
-              {/* JYBO logo style placeholder */}
-              <div className="text-center">
-                <div className="w-28 h-28 rounded-full bg-white/10 border-4 border-white/20 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="white"
-                    className="w-14 h-14 ml-1.5"
-                  >
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+          {/* Left: real product photos */}
+          <div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                ["/images/products/oes/w5-oes-main.webp", "OES Spectrometer"],
+                ["/images/products/mobile/sp6-mobile-main.webp", "Mobile Metal Analyzer"],
+                ["/images/products/handheld-xrf/jx6-xrf-main.webp", "Handheld XRF Analyzer"],
+                ["/images/products/elemental/cs8820s-main.webp", "Carbon / Sulfur Analyzer"],
+              ].map(([src, label]) => (
+                <div
+                  key={src}
+                  className="relative bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden aspect-square"
+                >
+                  <Image
+                    src={src}
+                    alt={label}
+                    fill
+                    sizes="(max-width: 1024px) 45vw, 22vw"
+                    className="object-contain p-4"
+                  />
+                  <span className="absolute bottom-0 left-0 right-0 bg-slate-900/80 text-white text-xs font-semibold text-center py-2">
+                    {label}
+                  </span>
                 </div>
-                <p className="text-white/70 text-sm font-medium tracking-wider uppercase">
-                  Watch on YouTube
-                </p>
-              </div>
+              ))}
             </div>
-
-            {/* Overlay brand label */}
-            <div className="absolute bottom-0 left-0 right-0 bg-black/60 py-3 px-4">
-              <p className="text-white font-bold text-sm">SpectraTech Solutions</p>
-              <p className="text-white/70 text-xs">Pakistan&apos;s Authorized Jinyibo Distributor</p>
-            </div>
+            <p className="text-slate-500 text-xs mt-3 text-center">
+              Instruments from Wuxi Jinyibo, supplied and supported in Pakistan by SpectraTech Solutions
+            </p>
           </div>
 
           {/* Right: About text */}
@@ -87,6 +91,12 @@ export function AboutUsSection() {
               })}
             </div>
 
+            <Link
+              href="/contact"
+              className="inline-block bg-primary text-white font-bold tracking-widest text-xs px-8 py-3.5 mr-3 hover:opacity-90 transition-all duration-300 uppercase"
+            >
+              Get a Quote
+            </Link>
             <Link
               href="/about"
               className="inline-block border-2 border-primary text-primary font-bold tracking-widest text-xs px-8 py-3.5 hover:bg-primary hover:text-white transition-all duration-300 uppercase"
