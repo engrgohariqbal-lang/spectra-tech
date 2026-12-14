@@ -193,6 +193,66 @@ export default function AboutClient() {
         </div>
       </section>
 
+      {/* Manufacturing Partner */}
+      <section className="py-20 bg-slate-50">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={stagger}
+            className="max-w-6xl mx-auto"
+          >
+            <motion.div variants={fadeIn} className="text-center max-w-3xl mx-auto mb-12">
+              <span className="text-primary font-bold tracking-wider uppercase text-sm">
+                Our Manufacturing Partner
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-3 mb-4">
+                Wuxi Jinyibo Instrument Technology
+              </h2>
+              <p className="text-lg text-slate-600 leading-relaxed">
+                SpectraTech is the authorized Pakistan distributor for Jinyibo
+                spectrometers. Here is a look inside the Jinyibo factory in
+                China, where the instruments we supply are assembled and tested.
+              </p>
+            </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {[
+                {
+                  src: "/images/partner/jinyibo-spectrum-workshop.webp",
+                  alt: "Jinyibo spectrum workshop, China",
+                  caption: "Jinyibo spectrum workshop, China",
+                },
+                {
+                  src: "/images/partner/jinyibo-assembly-hall.webp",
+                  alt: "Jinyibo spectrometer assembly hall, China",
+                  caption: "Jinyibo spectrometer assembly hall, China",
+                },
+              ].map((item) => (
+                <motion.figure
+                  key={item.src}
+                  variants={fadeIn}
+                  className="rounded-3xl overflow-hidden shadow-lg bg-white border border-slate-100"
+                >
+                  <div className="relative aspect-[16/9]">
+                    <Image
+                      src={item.src}
+                      alt={item.alt}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="p-4 text-sm font-medium text-slate-600 text-center">
+                    {item.caption}
+                  </figcaption>
+                </motion.figure>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Video & Distributorship */}
       <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
         {/* Background elements */}
