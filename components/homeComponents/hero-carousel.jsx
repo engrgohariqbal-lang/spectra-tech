@@ -14,7 +14,7 @@ const slides = [
   {
     id: 1,
     image:
-      "https://images.unsplash.com/photo-1717386255773-1e3037c81788?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "/images/partner/jinyibo-spectrum-workshop.webp",
     alt: "Industrial facility - SpectraTech Solutions Pakistan",
     title: "Materials Analysis & Technical\nCleanliness Inspection",
     subtitle:
@@ -24,7 +24,7 @@ const slides = [
   {
     id: 2,
     image:
-      "https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      "/images/partner/jinyibo-assembly-hall.webp",
     alt: "Precision analytical instruments - OES Spectrometer Pakistan",
     title: "Advanced OES & XRF\nTechnology For Pakistan",
     subtitle:
