@@ -307,16 +307,6 @@ export function ProductDetailInteractive({
                     Get a Quote
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                  <a
-                    href={`https://wa.me/923234385933?text=${encodeURIComponent(
-                      `Hello, I would like a quote for ${product.name}${activeModel ? ` - Model ${activeModel.name}` : ""}.`,
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 sm:flex-none inline-flex items-center justify-center border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold px-6 py-3 rounded-lg text-sm transition-colors"
-                  >
-                    Quote on WhatsApp
-                  </a>
                   {product.models.length > 0 && (
                     <Button
                       variant="outline"

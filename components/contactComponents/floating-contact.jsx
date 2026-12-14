@@ -23,13 +23,10 @@ export function FloatingContact() {
         href={`${siteConfig.contact.whatsapp}?text=${message}`}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Get a quote on WhatsApp"
-        className="flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white shadow-lg transition-colors h-12 px-3 md:px-5"
+        aria-label="Chat on WhatsApp"
+        className="flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#1ebe5a] text-white shadow-lg transition-colors h-12 w-12 justify-center"
       >
         <FaWhatsapp className="w-7 h-7" />
-        <span className="hidden md:inline text-sm font-bold">
-          Get a Quote on WhatsApp
-        </span>
       </a>
     </div>
   );
