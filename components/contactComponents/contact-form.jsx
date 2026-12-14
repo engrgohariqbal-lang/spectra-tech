@@ -5,7 +5,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { toast } from "sonner";
-import { Loader2, Send } from "lucide-react";
+import { Loader2, Send, CheckCircle2 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { siteConfig } from "@/lib/data/content";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -31,6 +33,7 @@ const formSchema = z.object({
 
 export function ContactForm({ defaultMessage = "" }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [sent, setSent] = useState(null);
 
   const form = useForm({
     resolver: zodResolver(formSchema),
@@ -68,6 +71,7 @@ export function ContactForm({ defaultMessage = "" }) {
           position: "top-right",
         },
       );
+      setSent(values);
       form.reset();
     } catch (error) {
       toast.error("Failed to send message. Please try again later.", {
@@ -81,6 +85,42 @@ export function ContactForm({ defaultMessage = "" }) {
   // Common input classes for a premium look
   const inputClassName =
     "bg-white border-slate-200 focus-visible:ring-primary focus-visible:border-primary shadow-sm h-12 rounded-xl text-slate-800 placeholder:text-slate-400 transition-all duration-300";
+
+  if (sent) {
+    const waText = encodeURIComponent(
+      `Hello Spectra Tech, I just sent a quote request on your website.\nName: ${sent.name}${sent.company ? `\nCompany: ${sent.company}` : ""}\n${sent.message}`,
+    );
+    return (
+      <div className="text-center space-y-5 py-6">
+        <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
+        <h4 className="text-xl font-bold text-slate-900">
+          Thank you, your quote request is received
+        </h4>
+        <p className="text-slate-600 text-sm">
+          We have received it by email and will reply within one business day.
+          If you like, you can also send it on WhatsApp (optional).
+        </p>
+        <a
+          href={`${siteConfig.contact.whatsapp}?text=${waText}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5a] text-white font-bold px-6 h-12 transition-colors"
+        >
+          <FaWhatsapp className="w-5 h-5" />
+          Also send on WhatsApp
+        </a>
+        <div>
+          <button
+            type="button"
+            onClick={() => setSent(null)}
+            className="text-sm text-slate-500 underline"
+          >
+            Send another request
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <Form {...form}>
@@ -194,7 +234,7 @@ export function ContactForm({ defaultMessage = "" }) {
             </>
           ) : (
             <>
-              Send Request
+              Get a Quote
               <Send className="ml-2 h-5 w-5" />
             </>
           )}
