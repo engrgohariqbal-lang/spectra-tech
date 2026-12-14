@@ -58,10 +58,11 @@ export function AboutUsSection() {
             </p>
 
             <p className="text-slate-500 mb-8 leading-relaxed">
-              SpectraTech Solutions delivers advanced instruments and the best
-              solutions for elemental analysis, technical cleanliness inspection,
-              and more. We lead quality control in Pakistan by providing new
-              standards of precision and reliability.
+              SpectraTech Solutions supplies OES spectrometers, XRF analyzers
+              and carbon/sulfur/ONH analyzers from Wuxi Jinyibo, together with
+              installation, training, spare parts and annual maintenance
+              contracts, so Pakistani labs and factories get accurate results
+              with local support.
             </p>
 
             {/* Feature sub-items */}

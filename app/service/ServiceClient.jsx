@@ -75,7 +75,7 @@ const servicesContent = {
     id: "parts",
     title: "Parts & Maintenance",
     icon: Settings,
-    image: "/images/products/cleanliness/cleanliness-analyzer.webp",
+    image: "/images/products/oes/w5-oes-2.webp",
     content: [
       "We supply spare parts and consumables for the instruments we sell, and carry out routine maintenance and calibration to keep them performing reliably.",
       "Annual Maintenance Contracts (AMC) are available for optical emission spectrometers, XRF and carbon/sulfur analyzers, so servicing and calibration are planned instead of waiting for a breakdown.",

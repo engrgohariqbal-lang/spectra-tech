@@ -54,8 +54,8 @@ export default function SolutionsClient() {
               variants={fadeIn}
               className="text-xl text-slate-100 leading-relaxed font-medium max-w-2xl mx-auto"
             >
-              Designed for accuracy, operational efficiency, and strict quality
-              control across the most demanding industries.
+              Pick your application and see the right analyzer for it, backed
+              by installation, training and service from our Lahore team.
             </motion.p>
           </motion.div>
         </div>
