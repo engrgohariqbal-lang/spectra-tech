@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = "https://www.spectratech.com.pk"; // Replace with actual domain
+  const baseUrl = "https://www.spectratechsolution.com";
 
   return {
     rules: {

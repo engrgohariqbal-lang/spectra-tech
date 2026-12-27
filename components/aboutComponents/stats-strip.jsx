@@ -81,7 +81,7 @@ export function StatsStrip() {
   return (
     <section className="bg-primary border-y border-white/5">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10">
+        <div className="grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto divide-y md:divide-y-0 md:divide-x divide-white/10">
           {stats.map((stat, idx) => (
             <StatItem key={idx} value={stat.value} label={stat.label} />
           ))}

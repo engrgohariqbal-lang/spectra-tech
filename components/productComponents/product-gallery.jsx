@@ -22,7 +22,7 @@ export function ProductGallery({ images = [], productName = "Product Image" }) {
   if (!images || images.length === 0) {
     return (
       <div className="w-full aspect-[4/3] sm:aspect-square bg-slate-50 rounded-2xl flex items-center justify-center border border-slate-100">
-        <span className="text-slate-400 font-medium">No Image Available</span>
+        <span className="text-slate-400 font-medium">Photo on request</span>
       </div>
     );
   }

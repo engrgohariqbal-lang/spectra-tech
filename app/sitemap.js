@@ -1,7 +1,8 @@
 import { getProducts } from "@/lib/data-access";
+import { modelSlug } from "@/lib/products";
 
 export default async function sitemap() {
-  const baseUrl = "https://www.spectratech.com.pk"; // Replace with actual domain once known
+  const baseUrl = "https://www.spectratechsolution.com";
 
   const staticRoutes = [
     "",
@@ -28,5 +29,14 @@ export default async function sitemap() {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const modelRoutes = products.flatMap((product) =>
+    product.models.map((model) => ({
+      url: `${baseUrl}/products/${product.slug}/${modelSlug(model)}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })),
+  );
+
+  return [...staticRoutes, ...productRoutes, ...modelRoutes];
 }

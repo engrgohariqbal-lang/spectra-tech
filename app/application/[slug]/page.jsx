@@ -103,15 +103,7 @@ export default async function ApplicationDetailPage({ params }) {
             {/* Application Content / Description */}
             <div className="max-w-none text-[#555] text-[17px] leading-[1.8] mb-12 font-sans">
               <h2 className="text-[22px] font-bold text-center text-[#555] mb-10 mt-4">
-                Technical Cleanliness Inspection Application in the{" "}
-                {application.name === "Electronics & Semiconductor"
-                  ? "Electronics and Semiconductor"
-                  : application.name}{" "}
-                {application.name.includes("Appliance") ||
-                application.name.includes("Industry") ||
-                application.name.includes("Foundry")
-                  ? ""
-                  : "Industry"}
+                {application.name} Applications
               </h2>
 
               <div className="space-y-0">
