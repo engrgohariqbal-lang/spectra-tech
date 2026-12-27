@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
 import { toast } from "sonner";
 import { Loader2, Send } from "lucide-react";
 
@@ -18,28 +17,22 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-
-const formSchema = z.object({
-  name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  company: z.string().optional(),
-  email: z.string().email({ message: "Invalid email address." }),
-  phone: z.string().min(5, { message: "Phone/WhatsApp is required." }),
-  message: z
-    .string()
-    .min(10, { message: "Message must be at least 10 characters." }),
-});
+import { contactSchema } from "@/lib/contact-schema";
+import { siteConfig } from "@/lib/data/content";
 
 export function ContactForm({ defaultMessage = "" }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const form = useForm({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       company: "",
       email: "",
       phone: "",
       message: defaultMessage,
+      website: "",
     },
   });
 
@@ -49,13 +42,19 @@ export function ContactForm({ defaultMessage = "" }) {
     }
   }, [defaultMessage, form]);
 
-  async function onSubmit(values) {
+  async function onSubmit(values, event) {
     setIsSubmitting(true);
+    setWhatsappUrl("");
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        // timeStamp is the time since the page was opened, for the spam check
+        body: JSON.stringify({
+          ...values,
+          page: window.location.pathname,
+          elapsed: event.timeStamp,
+        }),
       });
 
       if (!response.ok) {
@@ -69,8 +68,12 @@ export function ContactForm({ defaultMessage = "" }) {
         },
       );
       form.reset();
-    } catch (error) {
-      toast.error("Failed to send message. Please try again later.", {
+    } catch {
+      const text = `Name: ${values.name}\nCompany: ${values.company || "-"}\nPhone: ${values.phone}\n\n${values.message}`;
+      setWhatsappUrl(
+        `${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`,
+      );
+      toast.error("Your message could not be sent. Please try again.", {
         position: "top-right",
       });
     } finally {
@@ -85,6 +88,14 @@ export function ContactForm({ defaultMessage = "" }) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div aria-hidden="true" className="absolute -left-[9999px]">
+          <input
+            type="text"
+            {...form.register("website")}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
         <FormField
           control={form.control}
           name="name"
@@ -182,6 +193,23 @@ export function ContactForm({ defaultMessage = "" }) {
             </FormItem>
           )}
         />
+        {whatsappUrl && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            Your message could not be sent. Please try again, or{" "}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold underline"
+            >
+              send it to us on WhatsApp
+            </a>
+            .
+          </p>
+        )}
         <Button
           type="submit"
           className="w-full h-14 text-base font-bold rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 bg-primary hover:bg-primary/90 text-white mt-4"

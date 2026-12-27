@@ -1,100 +1,125 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { contactSchema } from "@/lib/contact-schema";
 
-export async function POST(request) {
-  try {
-    const body = await request.json();
-    const { name, company, email, phone, message } = body;
+const INBOX = "info.spectratechsolution@gmail.com";
 
-    if (!name || !email || !phone || !message) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      );
-    }
+// The sales agent (n8n workflow "11 Website enquiries") finds these emails by
+// SUBJECT and reads the "Name:", "Company:", "Email:", "Phone/WhatsApp:",
+// "Page:" and "Message:" lines of the text part. Change them only together with it.
+const SUBJECT = "New Contact Form Submission from";
+const SPAM_SUBJECT = "Possible spam on the website form from";
 
-    /* 
-      // TODO: once Supabase is connected, insert into "contact_submissions" table here
-      // Example implementation:
-      // import { createClient } from '@/lib/supabase/server';
-      // const supabase = await createClient();
-      // const { error: dbError } = await supabase
-      //   .from('contact_submissions')
-      //   .insert([{ name, company, email, phone, message }]);
-      // 
-      // if (dbError) {
-      //   console.error("Database insert failed:", dbError);
-      //   // decide whether to return error or continue to email
-      // }
-    */
+// Per server instance, so this slows a flood down but is not a hard limit.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const recent = new Map();
 
-    /* 
-      TODO: Configure your email credentials here or in .env.local
-      
-      Example .env.local:
-      SMTP_HOST=smtp.gmail.com
-      SMTP_PORT=587
-      SMTP_USER=your_actual_email@gmail.com
-      SMTP_PASS=your_app_password
-    */
-    
-    // Using dummy transport for now so the form works in development
-    // In production, you would use standard SMTP credentials
-    const isProduction = process.env.NODE_ENV === "production";
-    
-    // We use a dummy test account for dev if no env vars are set
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST || "smtp.ethereal.email", // Placeholder
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_SECURE === "true", 
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+function tooMany(ip) {
+  const now = Date.now();
+  for (const [key, times] of recent) {
+    if (now - times.at(-1) > WINDOW_MS) recent.delete(key);
+  }
+  const times = (recent.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (times.length >= MAX_PER_WINDOW) return true;
+  recent.set(ip, [...times, now]);
+  return false;
+}
 
-    const mailOptions = {
-      from: process.env.SMTP_USER || '"SpectraTech Website" <no-reply@spectratech.com>',
-      to: "info.spectratechsolution@gmail.com",
-      subject: `New Contact Form Submission from ${name}`,
-      text: `
-Name: ${name}
-Company: ${company || 'N/A'}
-Email: ${email}
-Phone/WhatsApp: ${phone}
+function looksLikeSpam(data, elapsed) {
+  const { name, company, message } = data;
+  const links = message.match(/https?:\/\/|www\.|\[url/gi)?.length ?? 0;
+  return (
+    Boolean(data.website) ||
+    !(Number(elapsed) >= 2000) || // filled in faster than a person can
+    links > 2 ||
+    /https?:\/\/|www\./i.test(`${name} ${company ?? ""}`)
+  );
+}
 
-Message:
-${message}
-      `,
-      html: `
-<h3>New Contact Form Submission</h3>
-<p><strong>Name:</strong> ${name}</p>
-<p><strong>Company:</strong> ${company || 'N/A'}</p>
-<p><strong>Email:</strong> ${email}</p>
-<p><strong>Phone/WhatsApp:</strong> ${phone}</p>
+const oneLine = (value) => (value ?? "").replace(/\s+/g, " ").trim();
+
+const escapeHtml = (value) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+function buildMail(data, spam) {
+  const name = oneLine(data.name);
+  const fields = [
+    ["Name", name],
+    ["Company", oneLine(data.company) || "N/A"],
+    ["Email", oneLine(data.email)],
+    ["Phone/WhatsApp", oneLine(data.phone)],
+    ["Page", data.page || "N/A"],
+  ];
+  return {
+    from: process.env.SMTP_USER,
+    to: INBOX,
+    replyTo: data.email,
+    subject: `${spam ? SPAM_SUBJECT : SUBJECT} ${name}`,
+    text: `${fields.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${data.message}\n`,
+    html: `<h3>${spam ? "Possible spam, not sent to the sales agent" : "New Contact Form Submission"}</h3>
+${fields.map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`).join("\n")}
 <br/>
 <p><strong>Message:</strong></p>
-<p>${message.replace(/\n/g, '<br/>')}</p>
-      `,
-    };
+<p>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>`,
+  };
+}
 
-    // If we have actual credentials, send the email
-    if (process.env.SMTP_USER) {
-      await transporter.sendMail(mailOptions);
-    } else {
-      console.log("No SMTP_USER configured. Simulating successful email send in development.");
-      console.log(mailOptions);
-    }
-
-    return NextResponse.json(
-      { message: "Message sent successfully" },
-      { status: 200 }
-    );
+async function send(mail) {
+  const transporter = nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: parseInt(process.env.SMTP_PORT || "587", 10),
+    secure: process.env.SMTP_SECURE === "true",
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 12000,
+  });
+  try {
+    await transporter.sendMail(mail);
   } catch (error) {
-    console.error("Error sending contact email:", error);
+    if (error.code === "EAUTH") throw error;
+    await transporter.sendMail(mail);
+  }
+}
+
+export async function POST(request) {
+  const body = await request.json().catch(() => null);
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
     return NextResponse.json(
-      { error: "Failed to send message" },
-      { status: 500 }
+      { error: "Please check the form fields." },
+      { status: 400 },
     );
+  }
+
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+  if (tooMany(ip)) {
+    return NextResponse.json({ error: "Too many messages." }, { status: 429 });
+  }
+
+  const mail = buildMail(parsed.data, looksLikeSpam(parsed.data, body.elapsed));
+
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    if (process.env.NODE_ENV !== "production") {
+      console.log("SMTP is not configured, email not sent:", mail);
+      return NextResponse.json({ message: "Simulated in development" });
+    }
+    // Never tell a visitor "sent" when nothing was sent.
+    console.error("Contact form: SMTP_USER / SMTP_PASS are not configured.");
+    return NextResponse.json({ error: "Email is not set up." }, { status: 503 });
+  }
+
+  try {
+    await send(mail);
+    return NextResponse.json({ message: "Message sent successfully" });
+  } catch (error) {
+    console.error("Contact form email failed:", error.code, error.message);
+    return NextResponse.json({ error: "Failed to send." }, { status: 502 });
   }
 }
