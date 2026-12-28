@@ -21,6 +21,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { contactSchema } from "@/lib/contact-schema";
 import { siteConfig } from "@/lib/data/content";
 
+const extraLines = ({ material, city }) =>
+  `${material ? `\nMaterial to test: ${material}` : ""}${city ? `\nCity: ${city}` : ""}`;
+
 export function ContactForm({ defaultMessage = "" }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
@@ -33,6 +36,8 @@ export function ContactForm({ defaultMessage = "" }) {
       company: "",
       email: "",
       phone: "",
+      material: "",
+      city: "",
       message: defaultMessage,
       website: "",
     },
@@ -72,7 +77,7 @@ export function ContactForm({ defaultMessage = "" }) {
       setSent(values);
       form.reset();
     } catch {
-      const text = `Name: ${values.name}\nCompany: ${values.company || "-"}\nPhone: ${values.phone}\n\n${values.message}`;
+      const text = `Name: ${values.name}\nCompany: ${values.company || "-"}\nPhone: ${values.phone}${extraLines(values)}\n\n${values.message}`;
       setWhatsappUrl(
         `${siteConfig.contact.whatsapp}?text=${encodeURIComponent(text)}`,
       );
@@ -90,7 +95,7 @@ export function ContactForm({ defaultMessage = "" }) {
 
   if (sent) {
     const waText = encodeURIComponent(
-      `Hello Spectra Tech, I just sent a quote request on your website.\nName: ${sent.name}${sent.company ? `\nCompany: ${sent.company}` : ""}\n${sent.message}`,
+      `Hello Spectra Tech, I just sent a quote request on your website.\nName: ${sent.name}${sent.company ? `\nCompany: ${sent.company}` : ""}${extraLines(sent)}\n${sent.message}`,
     );
     return (
       <div className="text-center space-y-5 py-6">
@@ -212,6 +217,34 @@ export function ContactForm({ defaultMessage = "" }) {
               </FormItem>
             )}
           />
+          {[
+            ["material", "What do you test?", "Steel, aluminium, cement..."],
+            ["city", "City", "Lahore"],
+          ].map(([name, label, placeholder]) => (
+            <FormField
+              key={name}
+              control={form.control}
+              name={name}
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-slate-700 font-semibold ml-1">
+                    {label}{" "}
+                    <span className="font-normal text-slate-500">
+                      (optional)
+                    </span>
+                  </FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder={placeholder}
+                      className={inputClassName}
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage className="ml-1 text-red-500" />
+                </FormItem>
+              )}
+            />
+          ))}
         </div>
         <FormField
           control={form.control}
