@@ -17,6 +17,7 @@ export function JsonLd() {
     },
     "sameAs": [
       siteConfig.social.facebook,
+      siteConfig.social.instagram,
       siteConfig.social.linkedin,
       siteConfig.social.youtube
     ].filter(link => link !== "#")
