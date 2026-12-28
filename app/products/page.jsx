@@ -2,11 +2,13 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { getProducts } from "@/lib/data-access";
+import { modelLabel, modelSlug } from "@/lib/products";
+import { ModelImage } from "@/components/productComponents/model-image";
 
 export const metadata = {
   title: "Products",
   description:
-    "Explore our range of analytical instruments including OES, XRF, EDXRF and Carbon-Sulfur analyzers.",
+    "Explore our range of analytical instruments for metals and minerals: OES spectrometers, XRF, carbon-sulfur and ONH analyzers, spare parts and reference materials.",
 };
 
 export default async function ProductsPage() {
@@ -21,8 +23,8 @@ export default async function ProductsPage() {
           </h1>
           <div className="w-20 h-1 bg-accent mx-auto mb-6 rounded-full"></div>
           <p className="text-lg text-slate-600">
-            Comprehensive analytical solutions from Wuxi Jinyibo Instrument
-            Technology.
+            Analytical instruments from Wuxi Jinyibo Instrument Technology, with
+            installation, training, spare parts and service from our Lahore team.
           </p>
         </div>
 
@@ -40,6 +42,7 @@ export default async function ProductsPage() {
                       src={product.image}
                       alt={product.name}
                       fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -90,6 +93,45 @@ export default async function ProductsPage() {
                 </div>
               </div>
             </Link>
+          ))}
+        </div>
+
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 text-center mt-20 mb-12">
+          All Models
+        </h2>
+        <div className="space-y-14">
+          {products.map((product) => (
+            <section key={product.id}>
+              <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-6">
+                {product.name}
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                {product.models.map((model) => (
+                  <Link
+                    key={model.name}
+                    href={`/products/${product.slug}/${modelSlug(model)}`}
+                    className="group flex flex-col bg-white rounded-xl overflow-hidden border border-slate-100 shadow-sm hover:shadow-lg hover:border-primary/30 transition-all duration-300"
+                  >
+                    <div className="relative h-36 md:h-48 flex items-center justify-center border-b border-slate-50">
+                      <ModelImage
+                        src={model.image}
+                        alt={`${product.name} ${model.name}`}
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+                        className="object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                    <div className="p-4">
+                      <h4 className="font-bold text-slate-900 group-hover:text-primary transition-colors">
+                        {modelLabel(product, model)}
+                      </h4>
+                      <p className="text-sm text-slate-600 mt-1">
+                        {model.tagline}
+                      </p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getProducts, getProductBySlug } from "@/lib/data-access";
+import { modelLabel } from "@/lib/products";
 import { ProductDetailInteractive } from "@/components/productComponents/product-detail-interactive";
 
 export async function generateStaticParams() {
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }) {
   }
   
   return {
-    title: `${product.name} - Model ${activeModel.name} | Spectra-Tech`,
+    title: `${product.name} - ${modelLabel(product, activeModel)} | Spectra-Tech`,
     description: activeModel.description || product.description,
   };
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -25,6 +24,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ContactForm } from "@/components/contactComponents/contact-form";
 import { ProductGallery } from "./product-gallery";
+import { ModelImage } from "./model-image";
+import { hasSpecs, modelLabel } from "@/lib/products";
 
 export function ProductDetailInteractive({
   product,
@@ -54,7 +55,7 @@ export function ProductDetailInteractive({
   useEffect(() => {
     setInquiryMessage(
       `Hello, I would like to request technical documentation and a quote for the ${product.name}${
-        activeModel ? ` - Model ${activeModel.name}` : ""
+        activeModel ? ` - ${modelLabel(product, activeModel)}` : ""
       }. Please get in touch with me.`,
     );
   }, [product.name, activeModel]);
@@ -259,12 +260,12 @@ export function ProductDetailInteractive({
                 <ProductGallery
                   images={
                     activeModel
-                      ? activeModel.gallery || [activeModel.image]
+                      ? activeModel.gallery || [activeModel.image].filter(Boolean)
                       : product.gallery || [product.image]
                   }
                   productName={
                     activeModel
-                      ? `${product.name} - Model ${activeModel.name}`
+                      ? `${product.name} - ${modelLabel(product, activeModel)}`
                       : product.name
                   }
                 />
@@ -277,7 +278,7 @@ export function ProductDetailInteractive({
                 </Badge>
                 <h1 className="text-3xl lg:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
                   {activeModel
-                    ? `${product.name} - Model ${activeModel.name}`
+                    ? `${product.name} - ${modelLabel(product, activeModel)}`
                     : product.name}
                 </h1>
                 <p className="text-base text-slate-600 leading-relaxed mb-6">
@@ -304,13 +305,13 @@ export function ProductDetailInteractive({
                     onClick={() => handleEnquireNow(null)}
                     className="flex-1 sm:flex-none bg-primary hover:bg-secondary text-white font-semibold px-6 py-5 rounded-lg shadow-sm"
                   >
-                    Inquire Now
+                    Get a Quote
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
-                  {product.models.length > 0 && (
+                  {hasSpecs(activeModel || product.models[0]) && (
                     <Button
                       variant="outline"
-                      onClick={() => handleViewSpecs(product.models[0])}
+                      onClick={() => handleViewSpecs(activeModel || product.models[0])}
                       className="flex-1 sm:flex-none border-slate-200 hover:bg-slate-50 text-slate-700 px-6 py-5 rounded-lg"
                     >
                       View Technical Specifications
@@ -323,7 +324,7 @@ export function ProductDetailInteractive({
           )}
 
           {/* Interactive Specifications Table Section */}
-          {product.models.length > 0 && activeModel && (
+          {hasSpecs(activeModel) && (
             <section
               id="specs"
               ref={specsSectionRef}
@@ -338,7 +339,7 @@ export function ProductDetailInteractive({
                       Technical Specifications
                     </h3>
                     <p className="text-xs text-slate-400 mt-1">
-                      Compare parameters for the selected model.
+                      Details of the selected model.
                     </p>
                   </div>
 
@@ -354,7 +355,7 @@ export function ProductDetailInteractive({
                             : "text-slate-400 hover:text-white"
                         }`}
                       >
-                        Model {model.name}
+                        {modelLabel(product, model)}
                       </Link>
                     ))}
                   </div>
@@ -371,7 +372,7 @@ export function ProductDetailInteractive({
                     variant="secondary"
                     className="bg-primary/10 text-primary hover:bg-primary/20 border-none font-bold"
                   >
-                    Model {activeModel.name}
+                    {modelLabel(product, activeModel)}
                   </Badge>
                 </div>
 
@@ -406,7 +407,7 @@ export function ProductDetailInteractive({
                           {/* Category Header Row */}
                           <tr className="bg-slate-50/60 font-semibold text-slate-900 border-t border-slate-200">
                             <td
-                              colSpan={filteredSpecs.table_type === 'grid' ? 4 : 2}
+                              colSpan={filteredSpecs.table_type === 'grid' ? 5 : 2}
                               className="px-6 py-3 text-xs uppercase tracking-wider text-primary font-bold text-center"
                             >
                               {category}
@@ -451,7 +452,7 @@ export function ProductDetailInteractive({
                     ) : (
                       <tr>
                         <td
-                          colSpan={filteredSpecs.table_type === 'grid' ? 4 : 2}
+                          colSpan={filteredSpecs.table_type === 'grid' ? 5 : 2}
                           className="px-6 py-12 text-center text-slate-500 text-sm"
                         >
                           {specSearch
@@ -489,22 +490,21 @@ export function ProductDetailInteractive({
                   >
                     {/* Model Image container */}
                     <div className="relative h-64 bg-slate-50 p-6 flex items-center justify-center overflow-hidden">
-                      <Image
+                      <ModelImage
                         src={model.image}
                         alt={`${product.name} ${model.name}`}
-                        fill
+                        sizes="(min-width: 768px) 40vw, 100vw"
                         className="object-contain p-8 group-hover:scale-105 transition-transform duration-500"
-                        unoptimized
                       />
                       <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full border border-slate-100 text-xs font-semibold text-slate-700 shadow-xs">
-                        Model {model.name}
+                        {modelLabel(product, model)}
                       </div>
                     </div>
 
                     {/* Model Details */}
                     <div className="p-6 flex flex-col flex-grow border-t border-slate-50">
                       <h3 className="text-xl font-bold text-slate-900 mb-1 group-hover:text-primary transition-colors">
-                        Model {model.name}
+                        {modelLabel(product, model)}
                       </h3>
                       <p className="text-xs text-primary font-medium mb-3">
                         {model.tagline}
@@ -527,7 +527,8 @@ export function ProductDetailInteractive({
                       </div>
 
                       {/* Action buttons */}
-                      <div className="grid grid-cols-2 gap-3 mt-auto">
+                      <div className="grid grid-flow-col auto-cols-fr gap-3 mt-auto">
+                        {hasSpecs(model) && (
                         <div
                           onClick={(e) => {
                             e.preventDefault();
@@ -536,8 +537,9 @@ export function ProductDetailInteractive({
                           className="w-full flex items-center justify-center text-slate-700 border border-slate-200 hover:bg-slate-50 text-xs font-semibold h-9 rounded-md transition-colors"
                         >
                           <FileSpreadsheet className="w-3.5 h-3.5 mr-1.5" />
-                          Specs Details
+                          View Specs
                         </div>
+                        )}
                         <div
                           onClick={(e) => {
                             e.preventDefault();
@@ -545,7 +547,7 @@ export function ProductDetailInteractive({
                           }}
                           className="w-full flex items-center justify-center bg-primary hover:bg-secondary text-white text-xs font-semibold h-9 rounded-md transition-colors"
                         >
-                          Enquire Now
+                          Get a Quote
                         </div>
                       </div>
                     </div>
@@ -580,10 +582,6 @@ export function ProductDetailInteractive({
                     <h4 className="font-semibold text-slate-900 text-sm mb-1">
                       {appText}
                     </h4>
-                    <p className="text-xs text-slate-500 leading-snug">
-                      Fully qualified calibrations and specialized adapters
-                      available.
-                    </p>
                   </div>
                 </div>
               ))}
@@ -623,26 +621,26 @@ export function ProductDetailInteractive({
                 <FileText className="w-6 h-6 text-primary" />
                 Additional Resources
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
                 <div className="space-y-4">
                   <h4 className="text-sm uppercase tracking-wider text-slate-400 font-semibold">
-                    Downloads
+                    Documents
                   </h4>
                   <div className="flex flex-col gap-3">
                     <a
-                      href={product.additionalInfo.brochureUrl}
+                      href="#inquiry"
                       className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group"
                     >
                       <span className="text-sm font-medium">
-                        Product Brochure
+                        Request Product Brochure
                       </span>
                       <Download className="w-4 h-4 text-slate-300 group-hover:text-white" />
                     </a>
                     <a
-                      href={product.additionalInfo.manualUrl}
+                      href="#inquiry"
                       className="flex items-center justify-between p-3 rounded-lg bg-white/10 hover:bg-white/20 transition-colors group"
                     >
-                      <span className="text-sm font-medium">User Manual</span>
+                      <span className="text-sm font-medium">Request User Manual</span>
                       <Download className="w-4 h-4 text-slate-300 group-hover:text-white" />
                     </a>
                   </div>
@@ -655,23 +653,6 @@ export function ProductDetailInteractive({
                   <p className="text-sm text-slate-200 leading-relaxed">
                     {product.additionalInfo.warranty}
                   </p>
-                </div>
-
-                <div className="space-y-4">
-                  <h4 className="text-sm uppercase tracking-wider text-slate-400 font-semibold">
-                    Certifications
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {product.additionalInfo.certifications.map((cert, idx) => (
-                      <Badge
-                        key={idx}
-                        variant="outline"
-                        className="border-slate-600 text-slate-300 font-medium"
-                      >
-                        {cert}
-                      </Badge>
-                    ))}
-                  </div>
                 </div>
               </div>
             </section>
@@ -691,17 +672,17 @@ export function ProductDetailInteractive({
 
               <div className="relative z-10">
                 <Badge className="bg-white/20 text-white border-none hover:bg-white/30 mb-6 font-bold px-4 py-1.5 md:text-sm text-xs tracking-wider uppercase backdrop-blur-md shadow-sm">
-                  RFQ - Request for Quote
+                  Get a Quote
                 </Badge>
 
                 <h3 className="text-2xl md:text-3xl font-extrabold mb-4 leading-tight tracking-tight">
-                  Request a Formal Quote & Configuration
+                  Get a Quote for Your Requirement
                 </h3>
 
                 <p className="text-slate-100 text-sm md:text-base mb-10 leading-relaxed font-medium">
-                  Our application engineers are standing by to design a
-                  calibration package suitable for your materials. Fill out the
-                  form and receive pricing details within 24 hours.
+                  Tell us which material you test and how many samples a
+                  day. We will suggest the right model and send you a price
+                  quotation.
                 </p>
 
                 <div className="space-y-6">
@@ -724,10 +705,10 @@ export function ProductDetailInteractive({
                     </div>
                     <div>
                       <h4 className="font-bold text-white text-lg">
-                        Expert Engineers
+                        Right Model, Right Price
                       </h4>
                       <p className="text-sm text-slate-200 mt-0.5">
-                        Custom packages designed by pros
+                        Honest advice on what you actually need
                       </p>
                     </div>
                   </div>
@@ -746,7 +727,7 @@ export function ProductDetailInteractive({
                     Your Details
                   </h3>
                   <p className="text-slate-500 text-sm mt-1">
-                    Please fill in the form below to receive your custom quote.
+                    Just 3 steps: enter your name and phone, mention your material, and send. We will contact you with the quote.
                   </p>
                 </div>
                 <ContactForm defaultMessage={inquiryMessage} />
