@@ -6,7 +6,7 @@ const INBOX = "info.spectratechsolution@gmail.com";
 
 // The sales agent (n8n workflow "11 Website enquiries") finds these emails by
 // SUBJECT and reads the "Name:", "Company:", "Email:", "Phone/WhatsApp:",
-// "Budget:", "Timeline:", "Page:" and "Message:" lines of the text part. Change them only together with it.
+// "Page:" and "Message:" lines of the text part. Change them only together with it.
 const SUBJECT = "New Contact Form Submission from";
 const SPAM_SUBJECT = "Possible spam on the website form from";
 
@@ -53,8 +53,6 @@ function buildMail(data, spam) {
     ["Company", oneLine(data.company) || "N/A"],
     ["Email", oneLine(data.email)],
     ["Phone/WhatsApp", oneLine(data.phone)],
-    ["Budget", data.budget || "N/A"],
-    ["Timeline", data.timeline || "N/A"],
     ["Page", data.page || "N/A"],
   ];
   return {

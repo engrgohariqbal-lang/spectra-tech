@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -422,6 +423,15 @@ export function ProductDetailInteractive({
                               >
                                 {row.map((cell, cellIdx) => (
                                   <td key={cellIdx} className="px-6 py-3.5 text-sm font-medium text-slate-700 border border-slate-100 text-center whitespace-pre-wrap">
+                                    {activeModel.cellImages && cell && (
+                                      <Image
+                                        src={`${activeModel.cellImages}${cell.split("\n")[1]}.webp`}
+                                        alt={cell.split("\n")[0]}
+                                        width={120}
+                                        height={120}
+                                        className="mx-auto mb-2 max-w-none"
+                                      />
+                                    )}
                                     {cell}
                                   </td>
                                 ))}
