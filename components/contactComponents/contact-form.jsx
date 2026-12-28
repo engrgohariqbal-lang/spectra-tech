@@ -18,11 +18,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  budgetOptions,
-  contactSchema,
-  timelineOptions,
-} from "@/lib/contact-schema";
+import { contactSchema } from "@/lib/contact-schema";
 import { siteConfig } from "@/lib/data/content";
 
 export function ContactForm({ defaultMessage = "" }) {
@@ -37,8 +33,6 @@ export function ContactForm({ defaultMessage = "" }) {
       company: "",
       email: "",
       phone: "",
-      budget: "",
-      timeline: "",
       message: defaultMessage,
       website: "",
     },
@@ -218,36 +212,6 @@ export function ContactForm({ defaultMessage = "" }) {
               </FormItem>
             )}
           />
-          {[
-            ["budget", "Budget", budgetOptions],
-            ["timeline", "When do you need it?", timelineOptions],
-          ].map(([name, label, options]) => (
-            <FormField
-              key={name}
-              control={form.control}
-              name={name}
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-slate-700 font-semibold ml-1">
-                    {label}
-                  </FormLabel>
-                  <FormControl>
-                    <select
-                      className={`${inputClassName} w-full border px-3 text-base md:text-sm outline-none focus-visible:ring-[3px]`}
-                      {...field}
-                    >
-                      <option value="">Select (optional)</option>
-                      {options.map(([value, text]) => (
-                        <option key={value} value={value}>
-                          {text}
-                        </option>
-                      ))}
-                    </select>
-                  </FormControl>
-                </FormItem>
-              )}
-            />
-          ))}
         </div>
         <FormField
           control={form.control}
