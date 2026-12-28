@@ -27,13 +27,15 @@ function tooMany(ip) {
 }
 
 function looksLikeSpam(data, elapsed) {
-  const { name, company, message } = data;
+  const { name, company, material, city, message } = data;
   const links = message.match(/https?:\/\/|www\.|\[url/gi)?.length ?? 0;
   return (
     Boolean(data.website) ||
     !(Number(elapsed) >= 2000) || // filled in faster than a person can
     links > 2 ||
-    /https?:\/\/|www\./i.test(`${name} ${company ?? ""}`)
+    /https?:\/\/|www\./i.test(
+      `${name} ${company ?? ""} ${material ?? ""} ${city ?? ""}`,
+    )
   );
 }
 
@@ -55,17 +57,29 @@ function buildMail(data, spam) {
     ["Phone/WhatsApp", oneLine(data.phone)],
     ["Page", data.page || "N/A"],
   ];
+  // Part of the message, so the agent passes them on without a change in workflow 11.
+  const message = [
+    data.message,
+    [
+      data.material && `Material to test: ${oneLine(data.material)}`,
+      data.city && `City: ${oneLine(data.city)}`,
+    ]
+      .filter(Boolean)
+      .join("\n"),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   return {
     from: process.env.SMTP_USER,
     to: INBOX,
     replyTo: data.email,
     subject: `${spam ? SPAM_SUBJECT : SUBJECT} ${name}`,
-    text: `${fields.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${data.message}\n`,
+    text: `${fields.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nMessage:\n${message}\n`,
     html: `<h3>${spam ? "Possible spam, not sent to the sales agent" : "New Contact Form Submission"}</h3>
 ${fields.map(([k, v]) => `<p><strong>${k}:</strong> ${escapeHtml(v)}</p>`).join("\n")}
 <br/>
 <p><strong>Message:</strong></p>
-<p>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>`,
+<p>${escapeHtml(message).replace(/\n/g, "<br/>")}</p>`,
   };
 }
 
