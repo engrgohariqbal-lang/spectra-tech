@@ -315,7 +315,7 @@ export function ProductDetailInteractive({
                     className="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-5 rounded-lg shadow-sm"
                   >
                     <a
-                      href={`${siteConfig.contact.whatsapp}?text=${encodeURIComponent(`Please send a quote for ${product.name}${activeModel ? ` - ${modelLabel(product, activeModel)}` : ""}.`)}`}
+                      href={`${siteConfig.contact.whatsapp}?text=${encodeURIComponent(`Please send a quote for ${product.name}${activeModel ? ` - ${modelLabel(product, activeModel)}` : ""}.\nName: \nCompany: \nCity: `)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
