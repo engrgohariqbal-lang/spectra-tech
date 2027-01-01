@@ -37,8 +37,8 @@ export const metadata = {
   description: siteConfig.description,
   // Relative, so every page points to its own address.
   alternates: { canonical: "./" },
-  // Google Search Console "HTML tag" code, set in Vercel. No tag when unset.
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+  // Google Search Console ownership (public code). Keep it, or access is lost.
+  verification: { google: "-2LN9ojybK2ALsMNdGeN4ATUC3d64W5FXPZmntRx49M" },
 };
 
 import { JsonLd } from "@/components/layoutComponents/json-ld";
