@@ -27,6 +27,7 @@ import { ContactForm } from "@/components/contactComponents/contact-form";
 import { ProductGallery } from "./product-gallery";
 import { ModelImage } from "./model-image";
 import { hasSpecs, modelLabel } from "@/lib/products";
+import { siteConfig } from "@/lib/data/content";
 
 export function ProductDetailInteractive({
   product,
@@ -308,6 +309,18 @@ export function ProductDetailInteractive({
                   >
                     Get a Quote
                     <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                  <Button
+                    asChild
+                    className="flex-1 sm:flex-none bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-5 rounded-lg shadow-sm"
+                  >
+                    <a
+                      href={`${siteConfig.contact.whatsapp}?text=${encodeURIComponent(`Please send a quote for ${product.name}${activeModel ? ` - ${modelLabel(product, activeModel)}` : ""}.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Quote on WhatsApp
+                    </a>
                   </Button>
                   {hasSpecs(activeModel || product.models[0]) && (
                     <Button
