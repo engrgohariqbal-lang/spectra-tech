@@ -2,7 +2,6 @@ import { Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { Navbar } from "@/components/layoutComponents/navbar";
 import { Footer } from "@/components/layoutComponents/footer";
-import { ContactSlidePanel } from "@/components/contactComponents/contact-slide-panel";
 import { FloatingContact } from "@/components/contactComponents/floating-contact";
 import { RouteLoader } from "@/components/layoutComponents/route-loader";
 import { siteConfig } from "@/lib/data/content";
@@ -43,7 +42,6 @@ export const metadata = {
 
 import { JsonLd } from "@/components/layoutComponents/json-ld";
 import { businessData } from "@/lib/structured-data";
-import ChatbaseWidget from "../components/layoutComponents/chatbaseWidget";
 
 export default function RootLayout({ children }) {
   return (
@@ -53,12 +51,10 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Navbar />
-        <ContactSlidePanel />
         {/* <RouteLoader /> */}
         <main className="flex-1 pt-[72px] md:pt-[120px]">{children}</main>
         <Footer />
         <FloatingContact />
-        <ChatbaseWidget />
         <Toaster />
       </body>
     </html>
