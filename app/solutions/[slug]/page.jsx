@@ -9,12 +9,12 @@ export async function generateMetadata({ params }) {
   
   if (!solution) {
     return {
-      title: "Solution Not Found | SpectraTech",
+      title: "Solution Not Found",
     };
   }
 
   return {
-    title: solution.metaTitle || `${solution.title} | SpectraTech`,
+    title: solution.metaTitle || solution.title,
     description: solution.metaDescription || `Learn more about ${solution.title} solutions at SpectraTech.`,
   };
 }

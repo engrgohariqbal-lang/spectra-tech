@@ -1,6 +1,8 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import { getProducts, getProductBySlug } from "@/lib/data-access";
+import { JsonLd } from "@/components/layoutComponents/json-ld";
+import { categoryData } from "@/lib/structured-data";
 import { ProductDetailInteractive } from "@/components/productComponents/product-detail-interactive";
 
 export async function generateStaticParams() {
@@ -15,11 +17,11 @@ export async function generateMetadata({ params }) {
   const product = await getProductBySlug(resolvedParams.slug);
   
   if (!product) {
-    return { title: "Product Not Found - Spectra-Tech" };
+    return { title: "Product Not Found" };
   }
   
   return {
-    title: `${product.name} | Spectra-Tech`,
+    title: `${product.name} in Pakistan`,
     description: product.description,
   };
 }
@@ -35,6 +37,7 @@ export default async function ProductPage({ params }) {
 
   return (
     <div className="bg-slate-50 min-h-screen">
+      <JsonLd data={categoryData(product)} />
       <ProductDetailInteractive key={product.id} product={product} allProducts={allProducts} />
     </div>
   );

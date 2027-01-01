@@ -28,7 +28,7 @@ const slides = [
     alt: "Precision analytical instruments - OES Spectrometer Pakistan",
     title: "Advanced OES & XRF\nTechnology For Pakistan",
     subtitle:
-      "SpectraTech Solutions is Pakistan's authorized distributor for Wuxi Jinyibo Instrument Technology, delivering precision to every lab.",
+      "Instruments from our partner Wuxi Jinyibo Instrument Technology Co., Ltd., supplied and supported in Pakistan by SpectraTech Solutions.",
     cta: { label: "EXPLORE PRODUCTS", href: "/products" },
   },
   {

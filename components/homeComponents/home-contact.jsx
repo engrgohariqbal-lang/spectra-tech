@@ -18,7 +18,7 @@ export function HomeContact() {
       body: siteConfig.contact.email,
       href: `mailto:${siteConfig.contact.email}`,
     },
-    { Icon: Clock, title: "Business Hours", body: "Mon - Fri: 9:00 AM - 6:00 PM" },
+    { Icon: Clock, title: "Business Hours", body: siteConfig.contact.hours },
   ];
   return (
     <section id="contact" className="py-20 bg-white">

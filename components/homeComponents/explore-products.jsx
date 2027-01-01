@@ -45,7 +45,8 @@ export async function ExploreProducts() {
               <p className="text-slate-500 max-w-2xl text-sm md:text-base leading-relaxed">
                 Jinyibo is a leading global manufacturer of Optical Emission
                 Spectrometers, Carbon/Sulfur Analyzers, XRF systems, and more.
-                SpectraTech Solutions is the authorized distributor in Pakistan.
+                SpectraTech Solutions supplies and supports these
+                instruments in Pakistan.
               </p>
             </div>
             <Link

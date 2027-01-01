@@ -1,5 +1,7 @@
 import { getProducts } from "@/lib/data-access";
 import { modelSlug } from "@/lib/products";
+import { solutionsData } from "@/lib/data/solutions";
+import { applicationsData } from "@/lib/data/applications";
 
 export default async function sitemap() {
   const baseUrl = "https://www.spectratechsolution.com";
@@ -38,5 +40,15 @@ export default async function sitemap() {
     })),
   );
 
-  return [...staticRoutes, ...productRoutes, ...modelRoutes];
+  const detailRoutes = [
+    ...solutionsData.map((item) => `/solutions/${item.slug}`),
+    ...applicationsData.map((item) => `/application/${item.slug}`),
+  ].map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...modelRoutes, ...detailRoutes];
 }

@@ -55,7 +55,7 @@ export function AboutUsSection() {
             <div className="w-16 h-0.5 bg-primary mb-6" />
 
             <p className="text-slate-700 font-semibold text-lg mb-2">
-              Founded in <span className="text-primary">2026</span> as an authorized distributor of{" "}
+              Founded in <span className="text-primary">2026</span> to supply and support{" "}
               <span className="text-primary font-bold">
                 high performance analytical instruments.
               </span>

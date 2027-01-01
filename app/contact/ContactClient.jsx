@@ -156,7 +156,7 @@ export default function ContactClient({ mapUrl }) {
                         Business Hours
                       </h3>
                       <p className="text-slate-600 text-lg font-medium">
-                        Mon - Fri: 9:00 AM - 6:00 PM
+                        {siteConfig.contact.hours}
                       </p>
                     </div>
                   </div>

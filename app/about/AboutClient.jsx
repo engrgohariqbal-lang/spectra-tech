@@ -57,9 +57,9 @@ export default function AboutClient() {
               variants={fadeIn}
               className="text-xl text-slate-300 leading-relaxed font-medium max-w-2xl mx-auto"
             >
-              Authorized Pakistan distributor for Wuxi Jinyibo Instrument
-              Technology — bringing world-class analytical instrumentation to
-              industries across Pakistan.
+              Analytical instruments from our partner Wuxi Jinyibo Instrument
+              Technology Co., Ltd., installed and supported across Pakistan
+              by our Lahore team.
             </motion.p>
           </motion.div>
         </div>
@@ -211,9 +211,10 @@ export default function AboutClient() {
                 Wuxi Jinyibo Instrument Technology
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                SpectraTech is the authorized Pakistan distributor for Jinyibo
-                spectrometers. Here is a look inside the Jinyibo factory in
-                China, where the instruments we supply are assembled and tested.
+                We supply and support the spectrometers of our partner Wuxi
+                Jinyibo Instrument Technology Co., Ltd. in Pakistan. Here is a
+                look inside the Jinyibo factory in China, where the instruments
+                we supply are assembled and tested.
               </p>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -253,7 +254,7 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* Video & Distributorship */}
+      {/* Video & Partner */}
       <section className="py-24 bg-slate-900 text-white relative overflow-hidden">
         {/* Background elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 opacity-10 pointer-events-none">
@@ -287,7 +288,7 @@ export default function AboutClient() {
 
               <div className="flex flex-col md:flex-row items-center gap-6">
                 <span className="text-sm font-semibold text-slate-400 uppercase tracking-widest text-center md:text-left">
-                  Authorized Distributor of
+                  Our Partner
                 </span>
                 <a
                   href="https://www.jinyibo.com/"

@@ -71,7 +71,7 @@ export function Footer() {
                 </a>
               </p>
               <p className="text-slate-300">
-                <span className="text-slate-400">Hours:</span> Mon - Fri, 9:00 AM - 6:00 PM
+                <span className="text-slate-400">Hours:</span> {siteConfig.contact.hours.replace("Fri:", "Fri,")}
               </p>
             </div>
 

@@ -64,7 +64,7 @@ function StatItem({ value, label }) {
       className="flex flex-col items-center justify-center text-center py-12 px-6"
     >
       <div className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-3 tracking-tight">
-        {isVisible ? animatedValue : "0"}
+        {isVisible ? animatedValue : value}
       </div>
       <div
         className="w-12 h-0.5 bg-[#c8d400] mb-4 transition-all duration-700"

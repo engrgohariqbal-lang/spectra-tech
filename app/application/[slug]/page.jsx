@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${application.name} - SpectraTech Solutions Pvt Ltd`,
+    title: `${application.name} Industry Applications`,
     description: application.shortDesc,
   };
 }

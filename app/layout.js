@@ -21,32 +21,35 @@ export const metadata = {
     "XRF analyzer Pakistan",
     "carbon sulfur analyzer",
     "metal analyzer Pakistan",
-    "Jinyibo Pakistan distributor",
+    "Jinyibo Pakistan",
     "AMC spectrometer service",
   ],
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
-    title: siteConfig.name,
-    description: siteConfig.description,
-    url: "https://www.spectratechsolution.com",
+    url: "./",
     images: ["/images/spectratech-logo.webp"],
   },
   title: {
-    default: siteConfig.name,
+    default: `OES Spectrometers & XRF Analyzers in Pakistan | ${siteConfig.name}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  // Relative, so every page points to its own address.
+  alternates: { canonical: "./" },
+  // Google Search Console "HTML tag" code, set in Vercel. No tag when unset.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 import { JsonLd } from "@/components/layoutComponents/json-ld";
+import { businessData } from "@/lib/structured-data";
 import ChatbaseWidget from "../components/layoutComponents/chatbaseWidget";
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <head>
-        <JsonLd />
+        <JsonLd data={businessData} />
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <Navbar />
