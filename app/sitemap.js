@@ -15,6 +15,7 @@ export default async function sitemap() {
     "/service",
     "/video",
     "/contact",
+    "/privacy-policy",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),

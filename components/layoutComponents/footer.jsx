@@ -190,6 +190,7 @@ export function Footer() {
               { label: "ABOUT US", href: "/about" },
               { label: "SOLUTION", href: "/solutions" },
               { label: "CONTACT US", href: "/contact" },
+              { label: "PRIVACY POLICY", href: "/privacy-policy" },
             ].map((item, idx, arr) => (
               <React.Fragment key={item.label}>
                 <Link
